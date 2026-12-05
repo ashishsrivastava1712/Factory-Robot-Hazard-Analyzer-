@@ -322,6 +322,51 @@ Follow the on-screen prompts to enter **Arm Precision** (`0.0`–`1.0`), **Worke
 
 ---
 
+## How to Start the Application
+
+Follow these step-by-step instructions to start the **Factory Robot Hazard Analyzer** interactive CLI application:
+
+### Step 1: Clone & Switch to the Code Branch (`develop`)
+```bash
+git clone https://github.com/ashishsrivastava1712/Factory-Robot-Hazard-Analyzer-.git
+cd Factory-Robot-Hazard-Analyzer-
+git checkout develop
+```
+
+### Step 2: Compile the Project
+Make sure **JDK 17+** and **Apache Maven 3.9+** are installed, then compile:
+```bash
+mvn clean compile
+```
+
+### Step 3: Launch the Application
+**Option A — Run via `java` CLI:**
+```bash
+java -cp target/classes com.factory.robot.FactoryRobotHazardAnalyzer
+```
+
+**Option B — Run via Maven Exec Plugin:**
+```bash
+mvn exec:java -Dexec.mainClass="com.factory.robot.FactoryRobotHazardAnalyzer"
+```
+
+**Option C — From IntelliJ IDEA / Eclipse:**
+Open `src/main/java/com/factory/robot/FactoryRobotHazardAnalyzer.java` and run the `main()` method.
+
+### Step 4: Interact with the Console Prompts
+When started, enter the three values as prompted:
+```text
+Enter Arm Precision (0.0 - 1.0):
+0.5
+Enter Worker Density (1 - 20):
+10
+Enter Machinery State (Worn/Faulty/Critical):
+Critical
+Robot Hazard Risk Score: 37.5
+```
+
+---
+
 ## Testing Instructions
 
 Run the complete JUnit 5 test suite (161 tests across 11 classes):
