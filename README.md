@@ -322,6 +322,58 @@ Follow the on-screen prompts to enter **Arm Precision** (`0.0`–`1.0`), **Worke
 
 ---
 
+## How to Clone, Set Up & Run (For Other Users)
+
+Anyone cloning this repository onto a new machine (reviewers, teammates, or contributors) can get up and running in a few minutes:
+
+### 1. Check Prerequisites
+- **Git** (`git --version`)
+- **JDK 17+** (`java -version`)
+- **Apache Maven 3.9+** (`mvn -v`)
+- *(No database or external services required!)*
+
+### 2. Clone the Repository
+```bash
+# Option A: HTTPS (recommended for quick cloning)
+git clone https://github.com/ashishsrivastava1712/Factory-Robot-Hazard-Analyzer-.git
+cd Factory-Robot-Hazard-Analyzer-
+
+# Option B: SSH (if you have GitHub SSH keys configured)
+git clone git@github.com:ashishsrivastava1712/Factory-Robot-Hazard-Analyzer-.git
+cd Factory-Robot-Hazard-Analyzer-
+```
+*(If you plan to submit changes via Pull Request, click **Fork** on GitHub first and clone your forked repository URL instead.)*
+
+### 3. Switch to the Code Branch (`develop`)
+> **Important:** The default `main` branch contains only the project documentation (`README.md`). All application source code and automated tests live on the **`develop`** branch.
+
+```bash
+git fetch --all
+git checkout develop
+```
+
+### 4. Configure Your Local Machine
+No database, `.env`, or external service setup is required — this is a self-contained Java 17 Maven application.
+
+### 5. Run Tests & Start the Application
+```bash
+# 1. Compile and run all 161 JUnit 5 unit tests
+mvn clean test
+
+# 2. Run the interactive CLI application
+java -cp target/classes com.factory.robot.FactoryRobotHazardAnalyzer
+```
+**IDE Setup (IntelliJ IDEA / Eclipse / VS Code):** Import as a Maven project (`pom.xml`), select JDK 17+, and run `com.factory.robot.FactoryRobotHazardAnalyzer`.
+
+**Verify:** Enter `0.5`, `10`, `Critical` when prompted → prints `Robot Hazard Risk Score: 37.5`.
+
+### 6. Common First-Time Setup Tips
+- **Don't see `src/` after cloning?** Run `git checkout develop` — you are still on the documentation-only `main` branch.
+- **Port conflict (`8080` or `5173` already in use)?** Stop the process occupying the port or override the port locally before starting.
+- **Permission error on `./mvnw` (macOS/Linux)?** Run `chmod +x mvnw` once before executing `./mvnw`.
+
+---
+
 ## How to Start the Application
 
 Follow these step-by-step instructions to start the **Factory Robot Hazard Analyzer** interactive CLI application:
